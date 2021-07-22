@@ -1,6 +1,7 @@
 const { spawnSync } = require('child_process');
 
 measureJS('require', `require('..')`);
+measureJS('bundle', `require('../dist/lib/')`);
 
 for (const browserName of ['chromium', 'webkit', 'firefox'])
     measureJS(browserName, `(${measurePlaywrightPerf})(${JSON.stringify(browserName)})`);
@@ -18,7 +19,7 @@ try {
 catch {}
 
 async function measurePlaywrightPerf(browserName) {
-    const playwright = require('..');
+    const playwright = require('../dist/lib/');
     const browser = await playwright[browserName].launch();
     const page = await browser.newPage();
     const value = await page.evaluate(() => 1 + 2);
@@ -45,7 +46,7 @@ async function measureJSDOMPerf() {
 }
 
 function measureJS(name, js) {
-    const iterations = 30;
+    const iterations = 5;
     const start = Date.now();
     for (let i = 0; i < iterations; i++) {
         spawnSync(process.argv0, ['-e', js], {

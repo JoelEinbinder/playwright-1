@@ -16,7 +16,6 @@
 
 import path from 'path';
 import fs from 'fs';
-import removeFolder from 'rimraf';
 import * as crypto from 'crypto';
 import os from 'os';
 import { spawn } from 'child_process';
@@ -279,6 +278,7 @@ export function createGuid(): string {
 export async function removeFolders(dirs: string[]): Promise<Array<Error|undefined>> {
   return await Promise.all(dirs.map((dir: string) => {
     return new Promise<Error|undefined>(fulfill => {
+      const removeFolder: typeof import('rimraf') = require('rimraf');
       removeFolder(dir, { maxBusyTries: 10 }, error => {
         fulfill(error);
       });

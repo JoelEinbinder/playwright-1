@@ -17,7 +17,7 @@
 
 import * as jpeg from 'jpeg-js';
 import path from 'path';
-import * as png from 'pngjs';
+// import * as png from 'pngjs';
 import { splitErrorMessage } from '../../utils/stackTrace';
 import { assert, createGuid, debugAssert, headersArrayToObject, headersObjectToArray, hostPlatform } from '../../utils/utils';
 import * as accessibility from '../accessibility';
@@ -798,7 +798,7 @@ export class WKPage implements PageDelegate {
     const prefix = 'data:image/png;base64,';
     let buffer = Buffer.from(result.dataURL.substr(prefix.length), 'base64');
     if (format === 'jpeg')
-      buffer = jpeg.encode(png.PNG.sync.read(buffer), quality).data;
+      buffer = jpeg.encode(require('pngjs').PNG.sync.read(buffer), quality).data;
     return buffer;
   }
 
